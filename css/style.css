@@ -1,1 +1,1016 @@
 
+/* =========================================
+   BANELLE - FRESH BANANA WEBSITE
+   Cream • Sage Green • Banana Yellow
+========================================= */
+
+/* WARNA UTAMA */
+
+:root {
+    --cream: #fffaf0;
+    --cream-dark: #f5ecd9;
+    --sage: #718b73;
+    --sage-light: #dce7d5;
+    --green: #354f3b;
+    --green-dark: #263d2c;
+    --yellow: #f4d66d;
+    --yellow-light: #fff0b5;
+    --brown: #795548;
+    --text: #657064;
+    --white: #ffffff;
+}
+
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--cream);
+    color: var(--green);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+}
+
+section {
+    scroll-margin-top: 85px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+    color: var(--green);
+}
+
+h2 {
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 800;
+}
+
+h2 span {
+    color: var(--sage);
+}
+
+p {
+    color: var(--text);
+}
+
+/* =========================================
+   ANIMASI
+========================================= */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bananaFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-8deg);
+    }
+
+    50% {
+        transform: translateY(-12px) rotate(8deg);
+    }
+}
+
+@keyframes softPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.04);
+    }
+}
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    background: rgba(255, 250, 240, 0.97);
+    padding: 15px 0;
+
+    box-shadow: 0 4px 18px rgba(53, 79, 59, 0.08);
+    backdrop-filter: blur(10px);
+}
+
+.navbar .container {
+    display: flex;
+    align-items: center;
+}
+
+.navbar-brand {
+    color: var(--green);
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    transition: 0.3s;
+}
+
+.navbar-brand span {
+    color: var(--yellow);
+}
+
+.navbar-brand:hover {
+    color: var(--sage);
+    transform: scale(1.03);
+}
+
+.navbar-nav {
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-link {
+    color: var(--green);
+    font-weight: 600;
+    padding: 10px 15px !important;
+    border-radius: 25px;
+    transition: 0.3s;
+}
+
+.nav-link:hover {
+    color: var(--green);
+    background: var(--sage-light);
+    transform: translateY(-2px);
+}
+
+/* TOMBOL HAMBURGER */
+
+.navbar-toggler {
+    border: 2px solid var(--sage-light);
+    border-radius: 15px;
+    padding: 10px 14px;
+    background: var(--cream);
+}
+
+.navbar-toggler:focus {
+    box-shadow: none;
+}
+
+.navbar-toggler-icon {
+    width: 25px;
+    height: 25px;
+}
+
+/* =========================================
+   HERO / BERANDA
+========================================= */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+
+    padding: 90px 0;
+
+    background:
+        radial-gradient(
+            circle at 90% 15%,
+            rgba(244, 214, 109, 0.25),
+            transparent 25%
+        ),
+        linear-gradient(
+            135deg,
+            var(--cream),
+            #fff3c9 55%,
+            var(--sage-light)
+        );
+}
+
+/* DEKORASI PISANG */
+
+.hero::before {
+    content: "🍌";
+    position: absolute;
+    left: 2%;
+    bottom: 8%;
+    font-size: 65px;
+    opacity: 0.18;
+    animation: bananaFloat 5s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.hero::after {
+    content: "🍌";
+    position: absolute;
+    right: 4%;
+    top: 8%;
+    font-size: 55px;
+    opacity: 0.22;
+    animation: bananaFloat 4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+/* TEKS HERO */
+
+.eyebrow {
+    color: var(--sage);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 5vw, 58px);
+    line-height: 1.2;
+    font-weight: 800;
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--sage);
+}
+
+.hero-text {
+    max-width: 500px;
+    font-size: 17px;
+    margin-bottom: 30px;
+}
+
+/* GAMBAR HERO */
+
+.hero-image {
+    width: 100%;
+    max-width: 440px;
+    height: 380px;
+
+    object-fit: contain;
+
+    background: var(--cream);
+    padding: 12px;
+
+    border: 7px solid var(--white);
+    border-radius: 35px;
+
+    box-shadow: 12px 12px 0 var(--yellow);
+
+    animation: bananaFloat 5s ease-in-out infinite;
+}
+
+/* =========================================
+   BUTTON
+========================================= */
+
+.btn-banelle {
+    display: inline-block;
+
+    background: var(--green);
+    color: var(--white);
+
+    border: 2px solid var(--green);
+    border-radius: 40px;
+
+    padding: 13px 28px;
+    font-weight: 700;
+
+    transition: 0.3s ease;
+}
+
+.btn-banelle:hover {
+    background: var(--yellow);
+    color: var(--green);
+    border-color: var(--yellow);
+
+    transform: translateY(-4px);
+
+    box-shadow: 0 8px 20px rgba(53, 79, 59, 0.15);
+}
+
+.btn-outline-banelle {
+    color: var(--green);
+    background: transparent;
+
+    border: 2px solid var(--sage);
+    border-radius: 30px;
+
+    padding: 9px 22px;
+    font-weight: 600;
+
+    transition: 0.3s;
+}
+
+.btn-outline-banelle:hover {
+    background: var(--sage);
+    color: var(--white);
+    transform: translateY(-3px);
+}
+
+/* =========================================
+   JARAK SECTION
+========================================= */
+
+.section-space {
+    padding: 80px 0;
+}
+
+.section-space .container {
+    position: relative;
+    z-index: 1;
+}
+
+/* =========================================
+   TENTANG BANELLE
+========================================= */
+
+#tentang {
+    position: relative;
+    overflow: hidden;
+    background: var(--cream);
+}
+
+.about-text {
+    max-width: 750px;
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+/* =========================================
+   PRODUK
+========================================= */
+
+.product-section {
+    position: relative;
+    overflow: hidden;
+
+    background: linear-gradient(
+        135deg,
+        var(--yellow-light),
+        var(--cream)
+    );
+}
+
+.product-section .container {
+    position: relative;
+    z-index: 2;
+}
+
+.product-section .text-center > p:last-child {
+    margin-top: 12px;
+}
+
+/* KARTU PRODUK */
+
+.product-card {
+    height: 100%;
+    overflow: hidden;
+
+    background: var(--white);
+    border: 2px solid rgba(113, 139, 115, 0.15);
+    border-radius: 25px;
+
+    box-shadow: 0 10px 25px rgba(53, 79, 59, 0.08);
+
+    transition: 0.4s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 18px 35px rgba(53, 79, 59, 0.15);
+}
+
+.product-card .card-img-top {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.product-card:hover .card-img-top {
+    transform: scale(1.04);
+}
+
+.product-card .card-body {
+    padding: 25px;
+}
+
+.product-card h5 {
+    font-weight: 800;
+}
+
+.product-card p {
+    font-size: 14px;
+    margin: 15px 0 20px;
+}
+
+.badge-product {
+    display: inline-block;
+
+    background: var(--yellow-light);
+    color: var(--green);
+
+    padding: 6px 16px;
+    border-radius: 30px;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* =========================================
+   KEUNGGULAN
+========================================= */
+
+.feature {
+    height: 100%;
+    padding: 30px 20px;
+
+    background: var(--white);
+    border-radius: 22px;
+    border-bottom: 5px solid var(--yellow);
+
+    box-shadow: 0 8px 22px rgba(53, 79, 59, 0.08);
+
+    transition: 0.35s;
+}
+
+.feature:hover {
+    transform: translateY(-8px);
+    background: var(--sage-light);
+}
+
+.feature-icon {
+    color: var(--sage);
+    font-size: 42px;
+    margin-bottom: 12px;
+
+    transition: 0.3s;
+}
+
+.feature:hover .feature-icon {
+    transform: scale(1.15) rotate(8deg);
+}
+
+.feature h5 {
+    font-weight: 800;
+}
+
+.feature p {
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+/* =========================================
+   KONTAK
+========================================= */
+
+.contact-section {
+    position: relative;
+    overflow: hidden;
+
+    background: linear-gradient(
+        135deg,
+        var(--sage-light),
+        var(--yellow-light)
+    );
+}
+
+.contact-section .container {
+    position: relative;
+    z-index: 2;
+}
+
+.contact-section h2 {
+    max-width: 700px;
+    margin: auto;
+}
+
+.contact-section p {
+    font-size: 16px;
+}
+
+/* =========================================
+   GALERI BANELLE
+========================================= */
+
+.galeri-banelle {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+
+    padding: 85px 20px 100px;
+
+    background:
+        radial-gradient(
+            circle at 10% 20%,
+            #fff0b5,
+            transparent 25%
+        ),
+        radial-gradient(
+            circle at 90% 75%,
+            #dce7d5,
+            transparent 30%
+        ),
+        var(--cream);
+
+    text-align: center;
+}
+
+/* DEKORASI GALERI */
+
+.galeri-banelle::before {
+    content: "🍃";
+    position: absolute;
+    top: 35px;
+    left: -20px;
+
+    font-size: 90px;
+    opacity: 0.2;
+
+    transform: rotate(-30deg);
+    pointer-events: none;
+}
+
+.galeri-banelle::after {
+    content: "✦  ✧  ✦";
+    position: absolute;
+    right: 10px;
+    top: 120px;
+
+    color: var(--yellow);
+    font-size: 35px;
+    opacity: 0.7;
+
+    pointer-events: none;
+}
+
+/* HEADER GALERI */
+
+.galeri-header {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 55px;
+}
+
+.galeri-label {
+    display: inline-block;
+
+    background: var(--sage-light);
+    color: var(--green);
+
+    border: 1px solid #c8d8c1;
+    border-radius: 40px;
+
+    padding: 9px 22px;
+
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.galeri-header h2 {
+    color: var(--green);
+    font-size: clamp(28px, 4vw, 42px);
+    margin: 22px 0 15px;
+}
+
+.galeri-header h2 span {
+    color: var(--sage);
+    font-style: italic;
+}
+
+.galeri-header p {
+    font-size: 16px;
+}
+
+/* FOTO GALERI */
+
+.galeri-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 35px;
+    max-width: 1000px;
+    margin: auto;
+
+    position: relative;
+    z-index: 2;
+}
+
+.galeri-item {
+    width: 45%;
+    max-width: 420px;
+
+    padding: 12px 12px 20px;
+
+    background: var(--white);
+    border: 5px solid var(--white);
+    border-radius: 20px;
+
+    box-shadow:
+        0 12px 30px rgba(53, 79, 59, 0.15),
+        0 0 0 3px var(--yellow);
+
+    transition: 0.4s ease;
+}
+
+.galeri-kiri {
+    transform: rotate(-4deg);
+}
+
+.galeri-kanan {
+    transform: rotate(4deg);
+}
+
+.galeri-frame {
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.galeri-frame img {
+    display: block;
+
+    width: 100%;
+    height: 300px;
+
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.galeri-caption {
+    display: block;
+
+    margin-top: 15px;
+    padding: 7px 10px;
+
+    background: var(--yellow-light);
+    color: var(--green);
+
+    border-radius: 30px;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.galeri-item:hover {
+    transform: rotate(0deg) translateY(-10px);
+}
+
+.galeri-item:hover img {
+    transform: scale(1.06);
+}
+
+/* DEKORASI BAWAH GALERI */
+
+.galeri-dekorasi {
+    position: absolute;
+    bottom: 15px;
+    left: 20px;
+
+    font-size: 65px;
+    opacity: 0.25;
+
+    transform: rotate(-20deg);
+    pointer-events: none;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.footer {
+    background: var(--green);
+    color: var(--white);
+
+    padding: 40px 0 20px;
+}
+
+.footer h4 {
+    color: var(--white);
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.footer h4 span {
+    color: var(--yellow);
+}
+
+.footer p {
+    color: var(--sage-light);
+    margin-bottom: 10px;
+}
+
+.footer .copyright {
+    margin-top: 20px;
+    font-size: 13px;
+}
+
+/* =========================================
+   RESPONSIVE TABLET
+========================================= */
+
+@media (max-width: 991px) {
+
+    .hero {
+        padding: 65px 0;
+    }
+
+    .hero-image {
+        max-width: 380px;
+        height: 320px;
+    }
+
+    .section-space {
+        padding: 65px 0;
+    }
+
+    .navbar-nav {
+        gap: 5px;
+    }
+
+    .nav-link {
+        padding: 8px 10px !important;
+    }
+}
+
+/* =========================================
+   RESPONSIVE HP
+========================================= */
+
+@media (max-width: 767px) {
+
+    /* NAVBAR */
+
+    .navbar {
+        padding: 13px 0;
+    }
+
+    .navbar .container {
+        flex-wrap: wrap;
+    }
+
+    .navbar-brand {
+        font-size: 27px;
+    }
+
+    .navbar-toggler {
+        display: block !important;
+        margin-left: auto;
+    }
+
+    /* MENU HORIZONTAL */
+
+    .navbar-collapse.collapse:not(.show) {
+        display: none !important;
+    }
+
+    .navbar-collapse.collapse.show {
+        display: block !important;
+        flex-basis: 100%;
+        width: 100%;
+    }
+
+    .navbar-nav {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+
+        justify-content: flex-start;
+        align-items: center;
+
+        gap: 12px;
+        width: 100%;
+
+        padding: 15px 0 5px;
+        margin: 0;
+
+        overflow-x: auto;
+        overflow-y: hidden;
+
+        scrollbar-width: none;
+    }
+
+    .navbar-nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    .navbar-nav .nav-item {
+        flex: 0 0 auto;
+    }
+
+    .navbar-nav .nav-link {
+        white-space: nowrap;
+
+        font-size: 13px;
+        padding: 8px 12px !important;
+        margin: 0;
+
+        background: var(--sage-light);
+        border-radius: 25px;
+    }
+
+    /* HERO */
+
+    .hero {
+        padding: 55px 0 65px;
+    }
+
+    .hero h1 {
+        font-size: 37px;
+    }
+
+    .hero-text {
+        font-size: 15px;
+    }
+
+    .hero-image {
+        width: 100%;
+        max-width: 330px;
+        height: 280px;
+
+        margin-top: 25px;
+
+        border-radius: 25px;
+        box-shadow: 8px 8px 0 var(--yellow);
+    }
+
+    .hero::before {
+        font-size: 35px;
+        left: 2%;
+        bottom: 3%;
+        opacity: 0.15;
+    }
+
+    .hero::after {
+        font-size: 35px;
+        right: 3%;
+        top: 5%;
+        opacity: 0.15;
+    }
+
+    /* SECTION */
+
+    .section-space {
+        padding: 55px 0;
+    }
+
+    .about-text {
+        font-size: 15px;
+    }
+
+    /* PRODUK */
+
+    .product-card .card-img-top {
+        height: 230px;
+    }
+
+    .product-card .card-body {
+        padding: 22px 18px;
+    }
+
+    /* GALERI */
+
+    .galeri-banelle {
+        padding: 60px 15px 75px;
+    }
+
+    .galeri-header {
+        margin-bottom: 40px;
+    }
+
+    .galeri-header h2 {
+        font-size: 28px;
+    }
+
+    .galeri-header p {
+        font-size: 14px;
+    }
+
+    .galeri-label {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+    }
+
+    .galeri-container {
+        gap: 18px;
+    }
+
+    .galeri-item {
+        width: 46%;
+        padding: 8px 8px 14px;
+        border-radius: 15px;
+    }
+
+    .galeri-frame img {
+        height: 190px;
+    }
+
+    .galeri-caption {
+        font-size: 10px;
+        padding: 6px 4px;
+        margin-top: 10px;
+    }
+
+    .galeri-kiri {
+        transform: rotate(-3deg);
+    }
+
+    .galeri-kanan {
+        transform: rotate(3deg);
+    }
+
+    .galeri-item:hover {
+        transform: translateY(-5px);
+    }
+
+    .galeri-dekorasi {
+        font-size: 45px;
+        bottom: 5px;
+    }
+
+    .galeri-banelle::before {
+        font-size: 55px;
+        top: 15px;
+        left: -15px;
+    }
+
+    .galeri-banelle::after {
+        font-size: 23px;
+        top: 100px;
+        right: 5px;
+    }
+
+    /* FOOTER */
+
+    .footer {
+        padding: 30px 0 18px;
+    }
+}
+
+/* =========================================
+   HP KECIL
+========================================= */
+
+@media (max-width: 380px) {
+
+    .navbar-brand {
+        font-size: 24px;
+    }
+
+    .navbar-nav {
+        gap: 7px;
+    }
+
+    .navbar-nav .nav-link {
+        font-size: 12px;
+        padding: 7px 9px !important;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .galeri-container {
+        gap: 12px;
+    }
+
+    .galeri-frame img {
+        height: 160px;
+    }
+
+    .galeri-caption {
+        font-size: 9px;
+    }
+}
+
+/* =========================================
+   AKSESIBILITAS ANIMASI
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
